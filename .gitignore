@@ -1,0 +1,55 @@
+# Variáveis de ambiente - NUNCA COMMITAR
+backend/.env
+.env.local
+.env.production
+.env.*.local
+
+# MANTER .env.example para referência
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+*.egg-info/
+dist/
+build/
+
+# Bancos de dados
+db/
+*.db
+*.sqlite
+
+# Documentos temporários
+base/
+*.pdf
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# React Build
+frontend/build/
+frontend/.env.local
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Docker
+*.log
+
+# ChromaDB
+chroma.sqlite3
+chroma.sqlite3-*

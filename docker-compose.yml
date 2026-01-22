@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.backend
+    container_name: curriculum-backend
+    env_file:
+      - ./backend/.env
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./backend/base:/app/base
+      - ./backend/db:/app/db
+    networks:
+      - curriculum-network
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.frontend
+    container_name: curriculum-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - curriculum-network
+    restart: unless-stopped
+
+networks:
+  curriculum-network:
+    driver: bridge
